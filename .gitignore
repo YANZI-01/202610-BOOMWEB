@@ -1,5 +1,13 @@
 node_modules/
 dist/
+wordpress-local/db/
+wordpress-local/runtime/
+wordpress-local/php-local.ini
+wordpress-local/wordpress/
+wordpress-local/*.zip
+wordpress-local/admin-credentials.txt
+migration/*.sql
+migration/uploads/
 coverage/
 .npm-cache/
 .env

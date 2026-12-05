@@ -1,5 +1,7 @@
 # BOOM 官方网站
 
+当前 WordPress 开发版本为 **2.0 BOOMAIweb**。WordPress 与前端的开发路径、版本标签和整站恢复方法见 [2.0 版本说明](docs/BOOMAIweb-2.0.md)。
+
 BOOM ONE 品牌展示网站。React 19 + TypeScript + Vite 6 + Tailwind CSS 4，构建后是可独立托管的静态站点。
 
 ## 本地运行
@@ -47,12 +49,12 @@ npm run preview
 
 ```text
 src/                 当前网站源码、样式和 WebGL shader
-public/              当前源码实际引用的图片
+public/              网站图片素材
 docs/asset-manifest.json  素材路径、引用位置、大小和 SHA-256
 deploy/              静态服务器配置示例
 ```
 
-素材保留用户提供的原始文件，不做二次压缩或调色；画面裁切、透明蒙版等由页面 CSS 控制。历史替换图、未启用的 UI 试验组件、未使用字体、本机缓存和密钥不包含在本仓库中。
+素材包含原始图片和为网页加载压缩的 WebP。画面裁切、透明蒙版等由页面 CSS 控制。本机缓存、数据库和密钥单独保管。
 
 本仓库上传不会自动修改已有 ChatGPT Sites 发布地址；后续工程部署与已有预览站为独立发布流程。
 

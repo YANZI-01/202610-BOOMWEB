@@ -2,6 +2,7 @@ import { scrollReveal } from './scrollReveal';
 import { useState, useRef } from "react";
 import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
+import { getWordPressPageContent } from '../wpContent';
 import { Zap, Clock, Star, AlertCircle, CheckCircle2 } from "lucide-react";
 import { AnimatedCode } from "./AnimatedCode";
 
@@ -9,7 +10,8 @@ import { EnergyFlowCanvas } from "./EnergyFlowCanvas";
 import { SparklesBackground } from "./SparklesBackground";
 
 export function WithoutBoom() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const wpContent = getWordPressPageContent('/without-boom');
   const [score, setScore] = useState(90);
   const [scoreColor, setScoreColor] = useState("text-[#29b6ff]");
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -113,9 +115,7 @@ export function WithoutBoom() {
             className="text-[45px] md:text-6xl lg:text-[78px] font-medium tracking-tight max-w-5xl mx-auto leading-[1.08]"
           >
             <span className="text-white">
-              {t('太早，太晚，', 'Too early. Too late. ')}
-              <br className="why-boom-hero-break" />
-              {t('很少刚刚好。', 'Rarely just right.')}
+              {wpContent.title && language === 'zh' && wpContent.title !== '太早，太晚，很少刚刚好。' ? wpContent.title : <>{t('太早，太晚，', 'Too early. Too late. ')}<br className="why-boom-hero-break" />{t('很少刚刚好。', 'Rarely just right.')}</>}
             </span>
           </motion.h2>
         </div>
@@ -133,7 +133,7 @@ export function WithoutBoom() {
                   {t('训练只是开始，', 'Training is just the beginning,')}
                 </h3>
                 <p className="text-boom-text-dim max-w-xl text-sm md:text-base leading-relaxed">
-                  {t('真正的进步，发生在恢复之后。', 'Real progress happens after recovery.')}
+                  {language === 'zh' && wpContent.intro ? wpContent.intro : t('真正的进步，发生在恢复之后。', 'Real progress happens after recovery.')}
                 </p>
               </div>
               <div className="mt-8 md:mt-0 text-left md:text-right shrink-0">

@@ -1,114 +1,8 @@
 import { scrollReveal } from './scrollReveal';
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
-import { Bell, Activity, Moon, Coffee, RefreshCw } from "lucide-react";
+import { useRef } from "react";
+import { Bell, Activity, Moon, Coffee, UsersRound, Watch } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-
-const AIFace = ({ isOrange }: { isOrange: boolean }) => {
-  const color = 'var(--coach-accent)';
-  const bgColor = isOrange ? 'bg-[#FFFFFF]' : 'bg-[#FFFFFF]';
-  const borderColor = isOrange ? 'border-[#FFFFFF]/30' : 'border-[#FFFFFF]/30';
-  const shadowColor = isOrange ? 'rgba(255,255,255, 0.4)' : 'rgba(255,255,255, 0.4)';
-
-  return (
-    <motion.div
-      className={`coach-face w-7 h-7 rounded-full flex items-center justify-center bg-black/40 border ${borderColor} relative overflow-hidden shrink-0 mt-0.5`}
-      animate={{
-        boxShadow: [`0 0 0px ${shadowColor}`, `0 0 12px ${shadowColor}`, `0 0 0px ${shadowColor}`],
-        borderColor: [isOrange ? 'rgba(255,255,255, 0.2)' : 'rgba(255,255,255, 0.2)', isOrange ? 'rgba(255,255,255, 0.6)' : 'rgba(255,255,255, 0.6)', isOrange ? 'rgba(255,255,255, 0.2)' : 'rgba(255,255,255, 0.2)'],
-        x: [0, -1.5, 1.5, -1, 0],
-        y: [0, -1.5, 1, -0.5, 0],
-        rotate: [0, -8, 8, -4, 0]
-      }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <div className={`absolute inset-0 opacity-20 ${bgColor}`}></div>
-      <div className="flex gap-1 relative z-10">
-        <motion.div
-          className="w-1 h-1.5 rounded-full"
-          style={{ backgroundColor: color }}
-          animate={{ scaleY: [1, 0.1, 1, 1] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.05, 0.1, 1] }}
-        />
-        <motion.div
-          className="w-1 h-1.5 rounded-full"
-          style={{ backgroundColor: color }}
-          animate={{ scaleY: [1, 0.1, 1, 1] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", times: [0, 0.05, 0.1, 1] }}
-        />
-      </div>
-    </motion.div>
-  );
-};
-
-const TypewriterText = ({ text, onComplete }: { text: string, onComplete?: () => void }) => {
-  const characters = Array.from(text);
-
-  return (
-    <motion.span
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      onAnimationComplete={(definition) => {
-        if (definition === "visible") {
-          onComplete?.();
-        }
-      }}
-      variants={{
-        hidden: { opacity: 1 },
-        visible: {
-          opacity: 1,
-          transition: {
-            staggerChildren: 0.05,
-            delayChildren: 0.8, // Wait for bubble entrance animation
-          },
-        },
-      }}
-    >
-      {characters.map((char, index) => (
-        <motion.span
-          key={index}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1 },
-          }}
-        >
-          {char}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
-};
-
-const AIChatBubble = ({ text, isOrange, isEven }: { text: string, isOrange: boolean, isEven: boolean }) => {
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
-
-  const orangeStyle = "border border-[#FFFFFF]/60 bg-[#FFFFFF]/5 shadow-[inset_0_0_40px_rgba(255,255,255,0.5),inset_0_0_15px_rgba(255,255,255,0.8),0_10px_30px_rgba(255,255,255,0.2)]";
-  const greenStyle = "border border-[#FFFFFF]/60 bg-[#FFFFFF]/5 shadow-[inset_0_0_40px_rgba(255,255,255,0.5),inset_0_0_15px_rgba(255,255,255,0.8),0_10px_30px_rgba(255,255,255,0.2)]";
-
-  return (
-    <motion.div
-      className={`flex items-end gap-3 w-full max-w-sm ${isEven ? 'md:mr-0 md:ml-auto' : ''}`}
-      animate={isTypingComplete ? {
-        x: [0, -2, 3, -3, 2, 0],
-        transition: { duration: 0.4, ease: "easeInOut" }
-      } : {}}
-    >
-      <div className="flex-shrink-0 z-10 mb-1">
-        <AIFace isOrange={isOrange} />
-      </div>
-      <div className={`p-4 md:p-5 relative text-sm font-medium text-white/95 backdrop-blur-2xl text-left
-        coach-chat rounded-[24px] rounded-bl-[4px] overflow-hidden
-        ${isOrange ? orangeStyle : greenStyle}`}>
-        {/* Glossy overlay effect for that premium UI look */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none"></div>
-        <div className="leading-relaxed tracking-wide text-[13px] sm:text-sm whitespace-pre-line relative z-10 drop-shadow-md">
-          <TypewriterText text={text} onComplete={() => setIsTypingComplete(true)} />
-        </div>
-      </div>
-    </motion.div>
-  );
-};
 
 export function AICoachTimeline() {
   const { t } = useLanguage();
@@ -125,36 +19,77 @@ export function AICoachTimeline() {
   const timelineData = [
     {
       icon: <Coffee className="w-6 h-6 text-boom-green" />,
-      time: t("07:00 AM - 醒来时刻", "07:00 AM - Wake Up Time"),
-      title: t("睡眠与恢复综合评估", "Comprehensive Sleep & Recovery Evaluation"),
-      desc: t("睡眠不是一天的结束，而是下一次决策的开始。AI Coach 基于睡眠、恢复、负荷与压力状态，持续理解身体变化，并随着身体状态的变化实时更新建议。", "Sleep isn't the end of a day, but the beginning of the next decision. AI Coach continuously understands body changes based on sleep, recovery, load, and stress states, and updates suggestions in real time as your body state changes."),
-      highlight: t("今天的恢复节奏很好，不要提前消耗它。耐心一点，把训练留给身体真正准备好的时候。", "Today's recovery rhythm is great, don't consume it early. Be patient and leave the training for when your body is truly ready."),
-      img: "/04-1.png"
+      time: "DAY1 - 21:00",
+      title: t("生活有变化，训练有安排", "When life changes, training adapts"),
+      subtitle: t("加班了，今晚的间歇还跑吗？", "I worked late. Should I still do intervals tonight?"),
+      caption: t(
+        "BOOM 结合身体状态、可用时间与备赛目标，建议今晚照常练、调整训练，还是先休息，并衔接好后面几天的课表。一次调整，始终围绕长期目标。",
+        "BOOM considers how your body is doing, how much time you have, and what you’re training for. It suggests whether to train as planned, adjust tonight’s session, or rest, then updates the next few days of training so each adjustment supports your long-term goal.",
+      ),
+      img: "/boom-experience-overtime.webp",
+      imageAlt: t("跑者在电脑前加班，BOOM 提示「今晚先休息，间歇暂缓」", "A runner works late at a laptop. BOOM suggests resting tonight and postponing intervals."),
     },
     {
       icon: <Activity className="w-6 h-6 text-[#FFFFFF]" />,
-      time: t("16:00 PM - 训练准备 & 动态调整", "16:00 PM - Training Prep & Dynamic Adjustment"),
-      title: t("今天的计划，已经改变", "Today's plan has changed"),
-      desc: t("生活负荷与训练负荷始终在动态变化。AI Coach 持续评估身体状态，当工作、压力或突发情况改变身体恢复进程时，会重新计算最佳训练时机，并动态调整当天的训练建议。", "Life load and training load are always changing dynamically. AI Coach continuously evaluates your body state, recalculating the best training time and dynamically adjusting today's suggestions when work, stress, or unexpected situations alter your recovery process."),
-      highlight: t("今天的工作消耗，比预期更高。训练时间已重新调整，把高强度训练放到再晚些效果会更好。", "Today's work exertion is higher than expected. Training time has been rescheduled, it's better to postpone high-intensity training to a later time."),
-      img: "/04-2.png"
+      time: "DAY1 - 21:00",
+      title: t("把关键训练，安排在适合你的时候", "Schedule key workouts when you’re ready"),
+      subtitle: t("下一次适合上强度，提前有准备。", "Know ahead of time when you’ll be ready to go hard again."),
+      caption: t(
+        "BOOM 预测下一次超量恢复黄金窗口，结合你的日程，建议何时练、练什么、练多大强度。身体状态有变化，窗口与训练安排随之更新。",
+        "BOOM predicts your next optimal supercompensation window and uses your schedule to recommend when to train, what to do, and how hard to go. As your body’s condition changes, BOOM updates the window and your training plan.",
+      ),
+      img: "/boom-experience-training-window.webp",
+      imageAlt: t("BOOM 提示恢复趋势好转，推荐 18:00–19:00 安排间歇跑", "BOOM shows improving recovery and recommends intervals between 18:00 and 19:00."),
     },
     {
       icon: <Bell className="w-6 h-6 text-boom-green" />,
-      time: t("19:00 PM - 进阶训练中", "19:00 PM - Advanced Training"),
-      title: t("实时守护，每一次突破", "Real-time Guardian of Every Breakthrough"),
-      desc: t("训练开始，并不意味着决策结束。AI Coach 持续监测身体反应、训练负荷与恢复状态，根据身体实时变化动态调整训练建议；当目标刺激已经达到时，及时提醒结束训练，并预测下一次最佳训练时机，让每一次训练都恰到好处。", "Training starting doesn't mean decision-making ends. AI Coach continuously monitors physical reactions, training load, and recovery state, dynamically adjusting training suggestions based on real-time body changes; when the target stimulus is reached, it timely reminds you to end training and predicts the next optimal training time, making every session just right."),
-      highlight: t("今天已经练够了。接下来交给恢复，下一次最佳训练时机，我会提前告诉你。", "You've trained enough today. Let's leave the rest to recovery, I will tell you the next best training time in advance."),
-      img: "/04-3.png"
+      time: "DAY2 - 18:00",
+      title: t("练到位，也知道何时该收", "Hit your training target and know when to stop"),
+      subtitle: t("训练中有指导，达到目标有提醒。", "Get guidance as you train and a reminder when you reach your goal."),
+      caption: t(
+        "BOOM 根据训练中的实际负荷与身体反应，动态指导训练。通过语音交互与震动提醒，让你知道该继续、调整，还是结束，专注完成适合今天的训练。",
+        "BOOM adapts its guidance to your actual training load and how your body responds. Voice interaction and vibration alerts tell you when to keep going, adjust, or stop, so you can focus on the workout that fits today.",
+      ),
+      img: "/boom-experience-live-guidance.webp",
+      imageAlt: t("跑者收到 BOOM 提醒：本次负荷略高于计划，结束主训练，进入放松", "A runner receives a BOOM alert that the session load is slightly above plan and it’s time to cool down."),
     },
     {
       icon: <Moon className="w-6 h-6 text-boom-green" />,
-      time: t("21:30 PM - 科学重建", "21:30 PM - Scientific Reconstruction"),
-      title: t("追踪身体的适应进程", "Tracking the body's adaptation process"),
-      desc: t("恢复不是一个瞬间，而是一个持续发生的过程。AI Coach 持续评估身体对训练刺激的适应情况，追踪恢复进展，并预测下一次高质量训练的最佳时机。", "Recovery is not an instant, but a continuous process. AI Coach continuously evaluates the body's adaptation to training stimuli, tracks recovery progress, and predicts the best timing for the next high-quality training session."),
-      highlight: t("今天练得非常好！建议 22:00 前补充一些优质蛋白和适量碳水，放松身体，23:00 前入睡，让恢复真正开始。", "Great training today! It's recommended to supplement some high-quality protein and moderate carbs before 22:00, relax your body, and fall asleep before 23:00 to let true recovery begin."),
-      img: "/04－４-1.jpg"
-    }
+      time: "DAY2- 21:00",
+      title: t("练后反馈，让下一次更适合你", "Post-workout feedback helps tailor your next session"),
+      subtitle: t("今晚怎么恢复，接下来几天怎么练？", "How should you recover tonight and train over the next few days?"),
+      caption: t(
+        "BOOM 结合实际完成情况、身体数据与你的主观感受，给出恢复建议，调整后续课表。持续追踪恢复与表现变化，逐步了解你对不同训练的反应，让每次安排都有反馈可循。",
+        "BOOM uses what you completed, your body data, and how you felt to suggest recovery steps and adjust upcoming workouts. By tracking changes in recovery and performance, it learns how you respond to different workouts and uses that feedback to guide each session.",
+      ),
+      img: "/boom-experience-recovery-feedback.webp",
+      imageAlt: t("跑者查看间歇课完成情况、备赛负荷进度和恢复建议", "A runner reviews a completed interval session, training progress, and recovery advice."),
+    },
+    {
+      icon: <UsersRound className="h-6 w-6" />,
+      title: t("有专业指导，也有同行伙伴", "Expert guidance and people to train with"),
+      subtitle: t("找到适合你的教练，与目标相近的人一起备赛。", "Find a coach who’s right for you and prepare for race day with people who share your goals."),
+      caption: t(
+        "根据运动项目与训练目标，连接专业教练，获得进一步的判断与指导。\n加入训练小组，各自按适合自己的节奏训练，一起分享进展与备赛经验。",
+        "Connect with a professional coach who understands your sport and training goals for more in-depth assessment and guidance.\nJoin a training group, train at your own pace, and share your progress and race prep experience.",
+      ),
+      img: "/boom-experience-training-group.webp",
+      imageAlt: t("跑者和教练一起交流，BOOM 显示小组成员的训练建议", "Runners talk with their coach while BOOM shows training recommendations for the group."),
+    },
+    {
+      icon: <Watch className="h-6 w-6" />,
+      title: t("从工作到训练，再到每一晚恢复", "From work to workouts to recovery every night"),
+      subtitle: t("轻松持续佩戴，让身体的变化被看见。", "Wear BOOM comfortably throughout the day and see how your body changes."),
+      caption: t(
+        "工作中的压力、训练中的消耗、睡眠中的恢复，共同影响下一次训练。BOOM 持续采集身体数据，让每一次建议都能考虑训练之外的生活。",
+        "Work stress, training effort, and overnight recovery all shape your next workout. BOOM collects body data throughout the day and night so each recommendation accounts for life beyond training.",
+      ),
+      img: "/boom-experience-overnight-recovery.webp",
+      imageAlt: t(
+        "睡眠时佩戴 BOOM ONE，画面中的 BOOM 建议在夜间恢复低于平时时把下一堂训练改为轻松跑",
+        "BOOM ONE worn during sleep, with an example recommendation to take the next run easy when overnight recovery is below usual.",
+      ),
+    },
   ];
 
   return (
@@ -165,7 +100,7 @@ export function AICoachTimeline() {
             {...scrollReveal(0)}
             className="text-boom-green font-display text-lg md:text-xl mb-4 font-medium tracking-wide"
           >
-            05 // THE CORE: 24/7 AI COACH
+            06 // {t("BOOM体验", "BOOM Experience")}
           </motion.h3>
           <motion.h2
              {...scrollReveal(0.1)}
@@ -210,39 +145,29 @@ export function AICoachTimeline() {
                       <motion.div
                          {...scrollReveal(0)}
                       >
-                         <h5 className={`font-display font-medium tracking-wide mb-2 ${index === 1 ? 'text-[#FFFFFF]' : 'text-boom-green'}`}>{item.time}</h5>
-                         <h3 className="text-white text-2xl md:text-3xl font-bold mb-4">{item.title}</h3>
-                         <p className="text-boom-text-dim leading-relaxed mb-6">
-                           {item.desc}
-                         </p>
-
-                         <AIChatBubble text={item.highlight} isOrange={index === 1} isEven={isEven} />
-
-                         {(index === 0 || index === 1 || index === 2) && (
-                            <div className={`coach-window mt-6 max-w-sm relative w-full rounded-[24px] bg-[#111111] py-4 px-6 overflow-hidden shadow-2xl border border-white/5 ${isEven ? 'md:mr-0 md:ml-auto' : ''}`}>
-                              {/* The Glowing Bottom Aura */}
-                              <div className={`absolute -bottom-[20%] left-[10%] right-[10%] h-1/2 ${index === 1 ? 'bg-[#FFFFFF]/80' : 'bg-boom-green/80'} blur-[50px] z-0 pointer-events-none rounded-full`}></div>
-
-                              {/* Content */}
-                              <div className="relative z-10 text-left">
-                                <div className="flex justify-between items-start mb-2">
-                                   <div className="text-lg md:text-xl font-display font-light text-white tracking-tight">
-                                      {index === 1 ? t('今日 19:00-21:00', 'Today 19:00-21:00') : index === 2 ? t('后天 10:00-12:00', 'Day after Tmrw 10:00-12:00') : t('今天 16:00-18:00', 'Today 16:00-18:00')}
-                                   </div>
-                                   <div className={`w-8 h-8 rounded-full ${index === 1 ? 'bg-[#FFFFFF] shadow-[0_0_15px_rgba(255,255,255,0.5)]' : 'bg-boom-green shadow-[0_0_15px_rgba(255,255,255,0.5)]'} flex items-center justify-center shrink-0`}>
-                                     <RefreshCw className="w-4 h-4 text-black animate-[spin_3s_linear_infinite]" strokeWidth={2.5} />
-                                   </div>
-                                </div>
-
-                                <div className="text-white/60 text-sm tracking-widest font-light uppercase font-sans">
-                                  {t('超量恢复窗口期', 'Supercompensation Window')}
-                                </div>
-                              </div>
-                            </div>
+                         {item.time && (
+                           <h5 className={`font-display font-medium tracking-wide mb-2 ${index === 1 ? 'text-[#FFFFFF]' : 'text-boom-green'}`}>{item.time}</h5>
+                         )}
+                         <h3 className="mb-1.5 text-[1.65rem] font-bold leading-tight text-white md:text-4xl">
+                           {item.title}
+                         </h3>
+                         {item.subtitle && (
+                           <p className="coach-subtitle text-lg text-boom-text-dim md:text-2xl">
+                             {item.subtitle}
+                           </p>
                          )}
 
-                         <div className={`mt-6 w-full max-w-sm rounded-2xl overflow-hidden border border-white/10 aspect-video ${isEven ? 'ml-auto' : ''}`}>
-                             <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                         <div className={`mt-6 flex ${isEven ? 'md:justify-end 2xl:-ml-12' : '2xl:-mr-12'}`}>
+                           <figure className="coach-figure w-full max-w-xl">
+                             <div className="aspect-video overflow-hidden rounded-2xl">
+                               <img src={item.img} alt={item.imageAlt} className="w-full h-full object-cover" />
+                             </div>
+                             {item.caption && (
+                               <figcaption className="mt-3 whitespace-pre-line text-left text-sm leading-relaxed text-boom-text-dim">
+                                 {item.caption}
+                               </figcaption>
+                             )}
+                           </figure>
                          </div>
                       </motion.div>
                     </div>

@@ -2,9 +2,11 @@ import { scrollReveal } from './scrollReveal';
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
+import { getWordPressPageContent } from '../wpContent';
 
 export function AboutCompany() {
   const { t, language } = useLanguage();
+  const wpContent = getWordPressPageContent('/brand');
 
   const [activeVisionCard, setActiveVisionCard] = useState<number | null>(null);
 
@@ -39,14 +41,15 @@ export function AboutCompany() {
     <div className="text-white min-h-screen pt-0">
       {/* WORK ON SELF / HERO */}
       <section className="brand-hero relative h-screen w-full flex items-center justify-center overflow-hidden z-10" data-nav-theme="dark">
-        {/* Background Image: Muscular figure */}
+        {/* Hero background */}
         <div className="brand-hero-media absolute inset-0 z-0 overflow-hidden">
           <motion.img
             animate={{ scale: [1, 1.012, 1] }}
             transition={{ duration: 5.6, repeat: Infinity, ease: "easeInOut" }}
-            src="/BRAND1.png"
-            alt="Muscular figure"
-            className="w-full h-full object-cover opacity-80"
+            src="/brand-hero-runner.webp"
+            alt=""
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[53%_35%] opacity-80"
           />
           {/* Data stream overlays / UI annotations */}
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black pointer-events-none"></div>
@@ -65,10 +68,10 @@ export function AboutCompany() {
           className="relative z-10 text-center flex flex-col items-center mt-20 -translate-y-[92px]"
         >
           <h2 className="brand-hero-title text-5xl sm:text-6xl md:text-8xl lg:text-[7rem] font-display font-bold mb-3 md:mb-4 uppercase tracking-tighter leading-none italic">
-            WORK ON SELF.
+            {wpContent.title || 'WORK ON SELF.'}
           </h2>
           <h3 className="text-xl sm:text-2xl md:text-4xl font-medium mb-4 md:mb-7 uppercase tracking-[0.15em] md:tracking-[0.2em] font-display italic bg-clip-text text-transparent bg-[linear-gradient(110deg,#86868b_20%,#ffffff_50%,#86868b_80%)] bg-[length:200%_auto] animate-shimmer">
-            Everything else follows.
+            {wpContent.intro || 'Everything else follows.'}
           </h3>
         </motion.div>
       </section>
@@ -293,7 +296,7 @@ export function AboutCompany() {
                 className={`brand-vision-card relative aspect-[2/3] overflow-hidden rounded-3xl group shadow-2xl bg-black ${activeVisionCard === 0 ? "is-active" : ""}`}
               >
                 <img
-                  src="/brand02-1.png"
+                  src="/brand-spirit-runner.webp"
                   alt="Spirit"
                   className="absolute inset-0 w-full h-full object-cover transition-all duration-700 blur-[0.5px] group-hover:blur-none group-hover:scale-105 group-[.is-active]:blur-none group-[.is-active]:scale-105"
                 />

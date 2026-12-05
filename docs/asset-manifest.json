@@ -24,39 +24,6 @@
     ]
   },
   {
-    "path": "public/04-1.png",
-    "bytes": 4438640,
-    "sha256": "cc66110b56b2eb1e2229c4c17efe72f991e60b0c65e1f9ce81eb3153b7c8f0e4",
-    "referencedBy": [
-      "src/components/AICoachTimeline.tsx",
-      "src/components/PrecisionData.tsx"
-    ]
-  },
-  {
-    "path": "public/04-2.png",
-    "bytes": 3020342,
-    "sha256": "6f9f62234374eb2c5b6dbe40e0a353152e6d9c08fd13aa0abd182469b3ea2982",
-    "referencedBy": [
-      "src/components/AICoachTimeline.tsx"
-    ]
-  },
-  {
-    "path": "public/04-3.png",
-    "bytes": 3078888,
-    "sha256": "2ceb531176c35d51f58ba42760fca857350a98c58b25e6391c0e398f9e8d075c",
-    "referencedBy": [
-      "src/components/AICoachTimeline.tsx"
-    ]
-  },
-  {
-    "path": "public/04－４-1.jpg",
-    "bytes": 1754916,
-    "sha256": "ef76c7ebcfbc241308baa9b51c5db6606675408c3a523bd88823b78f76dfe585",
-    "referencedBy": [
-      "src/components/AICoachTimeline.tsx"
-    ]
-  },
-  {
     "path": "public/05-1.png",
     "bytes": 1038694,
     "sha256": "fb15877a36a7499dda7cb895841688c5ef7118f30183eacd8f006d1d7b9ff794",
@@ -94,6 +61,22 @@
     "sha256": "c395aa8473bc17a2c1f55fec3191f9124c022a0f597c93ab24e733fe3924ba88",
     "referencedBy": [
       "src/components/TargetAudience.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-app-ai-advice-alternatives.webp",
+    "bytes": 97424,
+    "sha256": "ad61db7679ffcae1384e7877c70d76942a05a765d8a22241bbad77a8d63e20af",
+    "referencedBy": [
+      "src/components/BoomApp.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-app-ai-advice-primary.webp",
+    "bytes": 150038,
+    "sha256": "f7b6c4c6501b01563e9e35d3f2d3f0d06bc81cace7edda072728eeb20a95815b",
+    "referencedBy": [
+      "src/components/BoomApp.tsx"
     ]
   },
   {
@@ -153,6 +136,54 @@
     ]
   },
   {
+    "path": "public/boom-experience-live-guidance.webp",
+    "bytes": 68638,
+    "sha256": "8d7bcdb672cb2e01a947d7e50fbe6e662fac4904d3d1891ac37df55001ffd27e",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-experience-overnight-recovery.webp",
+    "bytes": 121640,
+    "sha256": "3d954c2e37e183f7af77b712c25f29337e051785c185619e5c1d98f7c5dab6a5",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-experience-overtime.webp",
+    "bytes": 83952,
+    "sha256": "b1f79392d87e4145ad1c83a4c9ef239bbbcbf55660e795bc5a80b7bed43dd8de",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-experience-recovery-feedback.webp",
+    "bytes": 169668,
+    "sha256": "8baf76015738b88b2afb55b1dc919b03f4f31f5f1d5c7bbb18e75af56583f1b9",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-experience-training-group.webp",
+    "bytes": 148940,
+    "sha256": "d3fd81fcd9d3e7b44b2ee478139f6daf3f9a4f80557f4b68c3eae9d32588c87f",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
+    "path": "public/boom-experience-training-window.webp",
+    "bytes": 82892,
+    "sha256": "383fb6690d3735e225afdf7bb278c40d385050118e19c5b84ef171e3b18bfbdf",
+    "referencedBy": [
+      "src/components/AICoachTimeline.tsx"
+    ]
+  },
+  {
     "path": "public/boom-one-silver.png",
     "bytes": 1063174,
     "sha256": "1496aff3e5fb9ef2fb95cca7388f6523167de5acb9a4a567f0d3d315b70a8252",
@@ -169,9 +200,17 @@
     ]
   },
   {
-    "path": "public/brand02-1.png",
-    "bytes": 1958522,
-    "sha256": "318f8dd6660c1c425e757e31b83f097a802d49174a0dc8ca875a164abc45ee14",
+    "path": "public/brand-hero-runner.webp",
+    "bytes": 155152,
+    "sha256": "649868e06a47d33fabe9351b4eef8e81d6f0a4f1d9f67420ed04e82caed1418e",
+    "referencedBy": [
+      "src/components/AboutCompany.tsx"
+    ]
+  },
+  {
+    "path": "public/brand-spirit-runner.webp",
+    "bytes": 101732,
+    "sha256": "e907b892e93fda3cf592cbc967488394acc13a098b9bf09022c8f1f45cf541e3",
     "referencedBy": [
       "src/components/AboutCompany.tsx"
     ]
@@ -204,14 +243,6 @@
     "path": "public/brand02-5.jpg",
     "bytes": 1099079,
     "sha256": "6aee4d5544eaa726d70892781306e7301a13a9ca9bf405dd83f23d458d47ed2d",
-    "referencedBy": [
-      "src/components/AboutCompany.tsx"
-    ]
-  },
-  {
-    "path": "public/BRAND1.png",
-    "bytes": 3361237,
-    "sha256": "05828e0a13e1ea58d7263539e01624fc7268d5c592f4e5b5bd32cbc84e3bcbd9",
     "referencedBy": [
       "src/components/AboutCompany.tsx"
     ]
@@ -257,6 +288,14 @@
     ]
   },
   {
+    "path": "public/precision-heart-rate-runner.webp",
+    "bytes": 50952,
+    "sha256": "f8c394c34ab5f0ba8571a29b13f2bb40d0c10beb66784462c39ca0b1d8a76e88",
+    "referencedBy": [
+      "src/components/PrecisionData.tsx"
+    ]
+  },
+  {
     "path": "public/precision-thermal-back.png",
     "bytes": 1554878,
     "sha256": "dff649a869031ee5a5a519006f9ae3791a547839e1ab47202293fd5fa73ff897",
@@ -297,10 +336,11 @@
     ]
   },
   {
-    "path": "public/wear-placement-9.png",
-    "bytes": 1998455,
-    "sha256": "e8d99585f3ace413cf2ad994d9cef0f6f1ed62317727c72b348b7297ad3396e7",
+    "path": "public/wear-placement-wrist.png",
+    "bytes": 3856267,
+    "sha256": "16263f16fb540ee643dec7aeaab59d437772d8c4f50229acbc8113e689d83388",
     "referencedBy": [
+      "src/components/PrecisionData.tsx",
       "src/components/WearExperience.tsx"
     ]
   },

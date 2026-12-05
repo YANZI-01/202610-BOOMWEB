@@ -40,7 +40,7 @@ export function ProductSideNav() {
     { id: "precision", number: '03', label: t('超高精度', 'Precision') },
     { id: "boom-app", number: '04', label: t('应用体验', 'App experience') },
     { id: "recovery", number: '05', label: t('恢复算法', 'Recovery') },
-    { id: "aicoach", number: '06', label: t('AI教练', 'AI COACH') }
+    { id: "aicoach", number: '06', label: t('BOOM体验', 'BOOM Experience') }
   ];
 
   const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {

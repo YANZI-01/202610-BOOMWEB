@@ -1,9 +1,11 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { getWordPressPageContent } from "../wpContent";
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const wpContent = getWordPressPageContent("/");
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -56,7 +58,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.3 }}
           className="hero-title font-display"
         >
-          BOOM ONE
+          {wpContent.title || 'BOOM ONE'}
         </motion.h1>
 
         <motion.h2
@@ -65,8 +67,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.5 }}
           className="hero-subtitle font-sans"
         >
-          <span>{t('全天候决策型', '24/7 Decision-Making')}</span>{' '}
-          <span className="hero-coach-label">AI COACH</span>
+          {wpContent.intro && language === 'zh' && wpContent.intro !== '全天候决策型 AI COACH' ? wpContent.intro : <><span>{t('全天候决策型', '24/7 Decision-Making')}</span>{' '}<span className="hero-coach-label">AI COACH</span></>}
         </motion.h2>
 
         <motion.p

@@ -81,27 +81,32 @@
   }
 }
 
-#root .brand-page .brand-mission-card {
+#root .brand-page :is(.brand-mission-card, .brand-value-card) {
   color: var(--brand-ink);
-  background: rgba(245,245,245,.78);
-  border-color: rgba(20,45,66,.12);
-  box-shadow: none;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,255,255,.18));
+  border-color: rgba(20,45,66,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 14px 38px rgba(20,45,66,.08);
+  -webkit-backdrop-filter: blur(56px) saturate(115%);
+  backdrop-filter: blur(56px) saturate(115%);
 }
-#root .brand-page .brand-details .brand-value-card {
-  color: #f3f7fa;
-  background: linear-gradient(145deg, #1b2d3b 0%, #101b25 52%, #070b11 100%);
-  border-color: rgba(129,180,213,.16);
-  box-shadow: none;
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root .brand-page :is(.brand-mission-card, .brand-value-card) { background: var(--brand-paper); }
 }
-#root .brand-page .brand-details .brand-value-card h4 { color: #f3f7fa; }
-#root .brand-page .brand-details .brand-value-card .text-boom-text-dim { color: #b7c6d2; }
-#root .brand-page .brand-details .brand-value-card > span { color: #7dcfff; }
+
+@media (prefers-reduced-transparency: reduce) {
+  #root .brand-page :is(.brand-mission-card, .brand-value-card) {
+    background: var(--brand-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+#root .brand-page .brand-details .brand-value-card > span,
+#root .brand-page .brand-details .brand-value-card:hover h4 { color: #075f92; }
 #root .brand-page .brand-value-card:hover {
-  border-color: rgba(41,182,255,.5);
+  border-color: rgba(15,132,196,.42);
 }
-#root .brand-page .brand-details .brand-value-card:hover h4 { color: #67ccff; }
 
 /* Photo captions remain white against their dark image overlays. */
 #root .brand-page .brand-vision-card :is(.text-white, .text-boom-text-dim, .text-white\/50, .text-white\/60) {

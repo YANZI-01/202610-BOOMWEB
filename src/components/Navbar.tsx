@@ -253,12 +253,16 @@ export function Navbar() {
                 <h3 className="text-xl font-bold text-white mb-2">
                   {t("立即探索", "Explore Now")}
                 </h3>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  <span aria-hidden="true">👋 </span>
+                  {t("嗨，来体验 BOOM，或聊聊怎么一起做点有趣的事。", "Say hi, try BOOM, or let’s build something fun together.")}
+                </p>
               </div>
 
               <div className="space-y-4">
                 {/* user registration */}
                 <div className="bg-black/50 border border-white/5 rounded-2xl p-5 flex flex-col items-start gap-4">
-                  <p className="text-boom-text-dim text-sm leading-relaxed text-left">
+                  <p className="text-slate-200 text-sm leading-relaxed text-left">
                     {t(
                       "立即体验产品，可联系我们：",
                       "To explore the product, please contact us:",
@@ -286,7 +290,7 @@ export function Navbar() {
 
                 {/* investors */}
                 <div className="bg-black/50 border border-white/5 rounded-2xl p-5 flex flex-col items-start gap-4">
-                  <p className="text-boom-text-dim text-sm leading-relaxed text-left">
+                  <p className="text-slate-200 text-sm leading-relaxed text-left">
                     {t(
                       "寻找商业合作，直联创始人：",
                       "For business cooperation, contact the founder directly:",

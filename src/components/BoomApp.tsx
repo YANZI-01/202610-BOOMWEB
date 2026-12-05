@@ -25,6 +25,24 @@ export function BoomApp() {
             <img src="/boom-app-home-updated.png" width={2776} height={6592} alt={t('BOOM APP 首页：状态、睡眠、负荷与下一次训练时机建议', 'BOOM app home with condition, sleep, load and training timing guidance')} loading="lazy" decoding="async" />
           </figure>
         </motion.div>
+        <div id="boom-app-ai-advice" className="boom-app-scene scroll-mt-[100px]" aria-labelledby="boom-app-ai-advice-title">
+          <motion.header className="boom-app-journal-copy boom-app-journal-reveal" {...journalReveal()}>
+            <h2 id="boom-app-ai-advice-title">{t('AI 建议解读', 'AI training advice, explained')}</h2>
+            <p>
+              {t('看懂今天为什么这样练。AI 教练结合储能、心率变异性、睡眠和训练负荷，', 'See why a session fits today. The AI coach uses your energy trends, heart rate variability, sleep and training load')}
+              <br />
+              {t('给出主推与备选方案，帮你选定训练内容、强度和开始时机。', 'to suggest a primary workout and alternatives, with guidance on intensity and timing.')}
+            </p>
+          </motion.header>
+          <div className="boom-app-editorial">
+            <motion.figure className="m-0 boom-app-journal-reveal" {...journalReveal()}>
+              <img src="/boom-app-ai-advice-primary.webp" width={980} height={3425} alt={t('主推方案：阈值耐力跑，含训练结构与决策依据', 'Primary recommendation: a threshold run, with workout structure and the data behind it')} loading="lazy" decoding="async" />
+            </motion.figure>
+            <motion.figure className="boom-app-analysis-column boom-app-journal-reveal" {...journalReveal(0.12)}>
+              <img src="/boom-app-ai-advice-alternatives.webp" width={980} height={2089} alt={t('备选方案：室内骑行、节奏跑和椭圆机有氧', 'Alternative workouts: indoor cycling, a tempo run and elliptical cardio')} loading="lazy" decoding="async" />
+            </motion.figure>
+          </div>
+        </div>
         <div className="boom-app-scene boom-app-journal-scene">
           <motion.header className="boom-app-journal-copy boom-app-journal-reveal" {...journalReveal()}>
             <h2>{t('看见习惯，也看见改变', 'See habits. See change.')}</h2>

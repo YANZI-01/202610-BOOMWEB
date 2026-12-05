@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 
 export function WearExperience() {
   const { t } = useLanguage();
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [activePlacement, setActivePlacement] = useState("arm");
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -31,6 +31,11 @@ export function WearExperience() {
         "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop",
     },
     {
+      id: "wrist",
+      label: t("手腕", "Wrist"),
+      src: "/wear-placement-wrist.png",
+    },
+    {
       id: "waist",
       label: t("裤腰", "Waistband"),
       src: "/wear-placement-6.png",
@@ -43,15 +48,6 @@ export function WearExperience() {
       src: "/wear-placement-7.png",
       fallbackSrc:
         "https://images.unsplash.com/photo-1552674605-15c2145efa38?q=80&w=2070",
-      hiddenButton: true,
-    },
-    {
-      id: "p5",
-      label: "",
-      src: "/wear-placement-9.png",
-      fallbackSrc:
-        "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=2071&auto=format&fit=crop",
-      hiddenButton: true,
     },
   ];
 
@@ -71,13 +67,15 @@ export function WearExperience() {
       ),
     },
     {
-      title: t("自由多部位佩戴", "Multi-Placement Freedom"),
+      title: t("7天长续航", "7-Day Battery Life"),
       desc: t(
-        "手臂、裤子、胸衣等适配思路，服务不同运动场景。",
-        "Adaptive strategies for arms, pants, and sports bras serve diverse sports scenarios.",
+        "心率-每秒更新1次；  心率变异性 -每分钟更新1次。",
+        "Heart rate updates once per second. Heart rate variability updates once per minute.",
       ),
     },
   ];
+
+  const currentIndex = placements.findIndex((placement) => placement.id === activePlacement);
 
   const getOffset = (index: number) => {
     let diff = index - currentIndex;
@@ -128,23 +126,23 @@ export function WearExperience() {
 
         {/* Categories / Pills */}
         <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-10 md:mb-16">
-          {placements.map(
-            (p, idx) =>
-              !p.hiddenButton && (
-                <button
-                  key={p.id}
-                  onClick={() => setCurrentIndex(idx)}
-                  aria-pressed={currentIndex === idx}
-                  className={`px-5 py-2 rounded-full border text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 ${
-                    currentIndex === idx
-                      ? "bg-black text-white border-black scale-105"
-                      : "bg-transparent text-gray-500 border-gray-300 hover:border-gray-500 hover:text-black"
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ),
-          )}
+          {["bra", "arm", "wrist", "waist"].map((id) => {
+            const idx = placements.findIndex((placement) => placement.id === id);
+            return (
+              <button
+                key={id}
+                onClick={() => setActivePlacement(id)}
+                aria-pressed={currentIndex === idx}
+                className={`px-5 py-2 rounded-full border text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 ${
+                  currentIndex === idx
+                    ? "bg-black text-white border-black scale-105"
+                    : "bg-transparent text-gray-500 border-gray-300 hover:border-gray-500 hover:text-black"
+                }`}
+              >
+                {placements[idx].label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Coverflow Carousel */}
@@ -175,23 +173,22 @@ export function WearExperience() {
                               ? "-80%"
                               : "-110%",
                   scale: offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.85 : 0.7,
-                  opacity:
-                    offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.9 : 0.5,
+                  filter: `brightness(${offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.94 : 0.85})`,
                   zIndex: offset === 0 ? 10 : Math.abs(offset) === 1 ? 5 : 1,
                 }}
                 transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
                 className="absolute top-0 left-0 right-0 mx-auto w-[200px] sm:w-[260px] md:w-[374px] h-[280px] sm:h-[350px] md:h-[500px]"
-                onClick={() => Math.abs(offset) > 0 && setCurrentIndex(idx)}
+                onClick={() => setActivePlacement(p.id)}
               >
                 <img
                   src={p.src}
                   onError={(e) => {
                     if (
-                      (e.target as HTMLImageElement).src.includes(
+                      p.fallbackSrc && e.currentTarget.src.includes(
                         encodeURI(p.src),
                       )
                     ) {
-                      (e.target as HTMLImageElement).src = p.fallbackSrc || "";
+                      e.currentTarget.src = p.fallbackSrc;
                     }
                   }}
                   alt={p.label || "Wear"}

@@ -178,7 +178,7 @@ export function PrecisionData() {
                 "了解身体负荷与运动强度变化",
                 "Understand body load & intensity",
               ),
-              bg: "/peidai 10.png",
+              bg: "/precision-heart-rate-runner.webp",
               ui: (
                 <div className="absolute bottom-6 left-4 right-4 scale-[0.6] origin-bottom-left group-[.is-active]:scale-[0.62] transition-transform duration-700">
                   <div className="relative w-[100px] h-[100px] rounded-full flex flex-col items-center justify-center">
@@ -285,10 +285,10 @@ export function PrecisionData() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-white text-[11px] font-bold tracking-wide">
-                      Normal Stress
+                      {t("压力正常", "Normal Stress")}
                     </span>
                     <span className="text-white/60 text-[9px] uppercase tracking-wider mt-0.5">
-                      24h Pattern
+                      {t("24 小时趋势", "24h Pattern")}
                     </span>
                   </div>
                 </div>
@@ -300,7 +300,7 @@ export function PrecisionData() {
                 "评估夜间恢复与身体修复过程",
                 "Evaluate nocturnal recovery",
               ),
-              bg: "/04-1.png",
+              bg: "/wear-placement-wrist.png",
               ui: (
                 <div className="absolute bottom-6 left-4 right-8 flex justify-between items-end px-2 group-[.is-active]:-translate-y-2 transition-transform duration-700">
                   <div className="bg-black/60 backdrop-blur-md rounded-xl p-3 flex flex-col items-start min-w-[100px] drop-shadow-2xl">
