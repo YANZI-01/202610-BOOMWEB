@@ -8,12 +8,13 @@ interface Particle {
   blinkSpeed: number;
 }
 
-export function SparklesBackground() {
+export function SparklesBackground({ intensity = 1 }: { intensity?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = canvas?.parentElement;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -21,9 +22,8 @@ export function SparklesBackground() {
     let particles: Particle[] = [];
 
     const resizeCanvas = () => {
-      if (!canvas.parentElement) return;
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
       initParticles();
     };
 
@@ -52,14 +52,14 @@ export function SparklesBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity * 0.5})`; // Keep it subtle
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity * 0.5 * intensity})`;
         ctx.fill();
 
         // Add subtle glow
         if (p.opacity > 0.6) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size * 2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity * 0.1})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity * 0.1 * intensity})`;
           ctx.fill();
         }
       });
@@ -67,19 +67,21 @@ export function SparklesBackground() {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener("resize", resizeCanvas);
+    const resizeObserver = new ResizeObserver(resizeCanvas);
+    resizeObserver.observe(container);
     resizeCanvas();
     animate();
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
+      resizeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [intensity]);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 z-0 pointer-events-none opacity-80 mix-blend-screen"
     />
   );

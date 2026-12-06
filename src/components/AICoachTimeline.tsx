@@ -1,7 +1,7 @@
 import { scrollReveal } from './scrollReveal';
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { Bell, Activity, Moon, Coffee, UsersRound, Watch } from "lucide-react";
+import { Bell, Activity, ChartNoAxesCombined, Coffee, UsersRound, BedDouble } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export function AICoachTimeline() {
@@ -31,7 +31,7 @@ export function AICoachTimeline() {
     },
     {
       icon: <Activity className="w-6 h-6 text-[#FFFFFF]" />,
-      time: "DAY1 - 21:00",
+      time: "DAY2 - 14:00",
       title: t("把关键训练，安排在适合你的时候", "Schedule key workouts when you’re ready"),
       subtitle: t("下一次适合上强度，提前有准备。", "Know ahead of time when you’ll be ready to go hard again."),
       caption: t(
@@ -54,7 +54,7 @@ export function AICoachTimeline() {
       imageAlt: t("跑者收到 BOOM 提醒：本次负荷略高于计划，结束主训练，进入放松", "A runner receives a BOOM alert that the session load is slightly above plan and it’s time to cool down."),
     },
     {
-      icon: <Moon className="w-6 h-6 text-boom-green" />,
+      icon: <ChartNoAxesCombined className="w-6 h-6 text-boom-green" />,
       time: "DAY2- 21:00",
       title: t("练后反馈，让下一次更适合你", "Post-workout feedback helps tailor your next session"),
       subtitle: t("今晚怎么恢复，接下来几天怎么练？", "How should you recover tonight and train over the next few days?"),
@@ -77,7 +77,7 @@ export function AICoachTimeline() {
       imageAlt: t("跑者和教练一起交流，BOOM 显示小组成员的训练建议", "Runners talk with their coach while BOOM shows training recommendations for the group."),
     },
     {
-      icon: <Watch className="h-6 w-6" />,
+      icon: <BedDouble className="h-6 w-6" />,
       title: t("从工作到训练，再到每一晚恢复", "From work to workouts to recovery every night"),
       subtitle: t("轻松持续佩戴，让身体的变化被看见。", "Wear BOOM comfortably throughout the day and see how your body changes."),
       caption: t(

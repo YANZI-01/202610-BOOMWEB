@@ -78,7 +78,7 @@ export function BoomApp() {
         <div id="boom-app-team" className="boom-app-scene boom-app-team-scene" aria-labelledby="boom-app-team-title">
           <motion.header className="boom-app-journal-copy boom-app-journal-reveal" {...journalReveal()}>
             <h2 id="boom-app-team-title">{t('团队与你同行', 'Your team, by your side')}</h2>
-            <p>{t('掌握成员状态与活动安排，共同走好每一步。', 'Stay in tune with member readiness and activity plans. Take every step together.')}</p>
+            <p>{t('AI Coach辅助真人教练，共同走好每一步', 'AI Coach supports human coaches every step of the way.')}</p>
           </motion.header>
           <div className="boom-app-editorial">
             <motion.figure className="m-0 boom-app-journal-reveal" {...journalReveal()}>

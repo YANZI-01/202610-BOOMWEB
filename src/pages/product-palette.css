@@ -429,6 +429,7 @@
 #root:has(main #overview) #aicoach .coach-stage:is([data-scene="2"], [data-scene="4"]) { --coach-accent: #29b6ff; }
 #root:has(main #overview) #aicoach .coach-stage:is([data-scene="3"], [data-scene="5"]) { --coach-accent: #ff784f; }
 #root:has(main #overview) #aicoach .coach-stage h5 { color: color-mix(in srgb, var(--coach-accent) 45%, #142d42); }
+#root:has(main #overview) #aicoach .coach-stage:is([data-scene="1"], [data-scene="3"]) h5 { color: var(--coach-accent); }
 #root:has(main #overview) #aicoach .coach-stage .coach-node { background: #14232d; border-color: var(--coach-accent); }
 #root:has(main #overview) #aicoach .coach-stage .coach-node > div { background: transparent; }
 #root:has(main #overview) #aicoach .coach-stage .coach-node svg { color: var(--coach-accent); }

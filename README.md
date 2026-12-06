@@ -1,6 +1,6 @@
 # BOOM 官方网站
 
-当前 WordPress 开发版本为 **2.0 BOOMAIweb**。WordPress 与前端的开发路径、版本标签和整站恢复方法见 [2.0 版本说明](docs/BOOMAIweb-2.0.md)。
+当前 WordPress 开发版本为 **2.1 BOOMAIweb**。版本内容见 [2.1 版本说明](docs/BOOMAIweb-2.1.md)。开发路径与整站恢复方法见 [2.0 版本说明](docs/BOOMAIweb-2.0.md)。
 
 BOOM ONE 品牌展示网站。React 19 + TypeScript + Vite 6 + Tailwind CSS 4，构建后是可独立托管的静态站点。
 

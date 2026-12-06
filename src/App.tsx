@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { FirstVisitIntro } from './components/FirstVisitIntro';
 import { MotionConfig } from 'motion/react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
@@ -22,6 +22,7 @@ export default function App() {
         <ErrorBoundary>
           <div className="min-h-screen bg-black text-white font-sans selection:bg-boom-green selection:text-black">
             <WavesBackground />
+            <FirstVisitIntro />
             <Navbar />
             <main>
               <Routes>
